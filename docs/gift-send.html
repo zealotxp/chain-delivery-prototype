@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>送礼转发 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">送礼转发</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-footer">
+<div class="gift-cover"><div class="t">把心意，交给对方自己挑</div><div class="d">不用问地址 · 收礼人可自选 / 可二次转赠</div></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="between"><span class="b">赠送商品</span><span class="tag brand" id="gTag">已付款</span></div><div class="row" style="gap:10px;margin-top:10px" id="gItem"></div></div></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="between" style="margin-bottom:8px"><span class="b">购买份数</span><span class="small muted">可一次买多份分别转发</span></div><div class="row" style="gap:12px"><span class="stepper" data-stepper id="qtyBox"><button data-step="-1">−</button><input value="1" readonly data-min="1" data-max="10" id="qty"><button data-step="1">+</button></span><span class="small muted" id="qtyTip">1 份 · 共 ¥128</span></div></div></div>
+<div class="pad" style="padding-top:0"><div class="form"><div class="field"><label>称呼</label><input id="fromName" value="王先生" placeholder="对方看到的称呼"></div><div class="field" style="align-items:flex-start"><label style="padding-top:2px">祝福语</label><textarea id="blessing" placeholder="写一句祝福（选填）">一点心意，愿你喜欢</textarea></div></div></div>
+<div class="pad" style="padding-top:0"><div class="b small" style="margin-bottom:8px">赠送卡片预览</div><div class="card" style="padding:16px;background:linear-gradient(135deg,#FFF3E9,#FFE7D6)"><div class="tiny" style="color:#B9802F;letter-spacing:2px">GIFT FOR YOU</div><div style="font-size:17px;font-weight:800;margin-top:8px" id="previewName">王先生 送你一份好礼</div><div class="small" style="color:#8A5D3B;margin-top:6px" id="previewText">一点心意，愿你喜欢</div><div class="small" style="margin-top:12px;color:#B9802F">打开后可自己填地址，也可以转赠他人 →</div></div></div>
+<div class="pad"><div class="notice"><i data-icon="info"></i><span>原型假设：无实体卡券，全程小程序页面流转；「转发」用模拟微信分享弹层演示，并可直接进入收礼页查看效果。</span></div></div>
+    </div>
+<div class="footer-bar"><button class="btn line" data-toast="已保存为草稿">稍后再送</button><button class="btn lg" id="shareBtn"><i data-icon="share"></i> 转发给朋友</button></div>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const p = App.product(App.q('id') || 'p1');
+document.getElementById('gItem').innerHTML = '<div class="ph" data-ph="' + p.ph + '" style="width:64px;height:64px;flex:0 0 64px;background:' + DB.PH[p.ph].bg + '"></div><div class="grow"><div class="b small">' + p.name + '</div><div class="tiny muted" style="margin-top:3px">' + p.sub + '</div><div class="price sm" style="margin-top:5px"><span class="cur">¥</span><span class="num">' + p.price + '</span></div></div>';
+function upd() {
+  const n = Number(document.getElementById('qty').value);
+  document.getElementById('qtyTip').textContent = n + ' 份 · 共 ¥' + (n * p.price);
+  document.getElementById('previewName').textContent = document.getElementById('fromName').value + ' 送你一份好礼';
+  document.getElementById('previewText').textContent = document.getElementById('blessing').value || '一份心意，请查收';
+}
+document.getElementById('qtyBox').addEventListener('change', upd);
+['fromName', 'blessing'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+document.getElementById('shareBtn').addEventListener('click', () => {
+  const n = Number(document.getElementById('qty').value);
+  App.Store.set('giftSend', { name: document.getElementById('fromName').value, text: document.getElementById('blessing').value, qty: n, pid: p.id });
+  App.sheet('转发给微信好友', '<div class="center"><div class="ph round" data-ph="gift" style="width:62px;height:62px;margin:0 auto 12px"></div><div class="b">已生成 ' + n + ' 份礼物页面</div><div class="small muted" style="margin-top:6px">收礼人打开后自行填写收货地址，无需向你索要地址</div></div>' +
+    '<div class="list" style="margin:14px 0"><div class="list-item"><span class="li-icon"><i data-icon="users"></i></span><span class="grow small">发送给微信好友</span><span class="tag green">模拟</span></div><div class="list-item"><span class="li-icon"><i data-icon="share"></i></span><span class="grow small">分享到群聊 / 朋友圈</span><span class="tag green">模拟</span></div></div>' +
+    '<a class="btn block lg" href="gift-receive.html?from=send">模拟打开：查看收礼页</a>');
+});
+upd(); App.refresh();
+</script>
+</body>
+</html>

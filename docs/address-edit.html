@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>编辑地址 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">编辑地址</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="pad"><form class="form" id="addrForm" onsubmit="return false">
+  <div class="field"><label>收货人</label><input data-required placeholder="请输入姓名" id="f1"></div>
+  <div class="field"><label>手机号</label><input data-required placeholder="11 位手机号" id="f2" inputmode="numeric"></div>
+  <div class="field"><label>所在地区</label><input data-required placeholder="省 / 市 / 区" id="f3"></div>
+  <div class="field"><label>详细地址</label><textarea data-required placeholder="街道、楼栋、门牌号" id="f4"></textarea></div>
+  <div class="field"><label>设为默认</label><span class="grow"></span><span class="switch on" id="f5"></span></div>
+</form></div>
+<div class="pad"><div class="notice"><i data-icon="info"></i><span>原型假设：「所在地区」用文本输入代替省市区三级联动选择器，正式开发接入微信地址组件。</span></div></div>
+<div class="pad"><button class="btn block lg" id="save">保存地址</button></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const id = App.q('id'), F = k => document.getElementById(k);
+if (id) {
+  const a = App.address(id);
+  F('f1').value = a.name; F('f2').value = a.phone; F('f3').value = a.region; F('f4').value = a.detail;
+  F('f5').classList.toggle('on', !!a.def);
+}
+F('save').addEventListener('click', () => {
+  if (!App.validate(F('addrForm'))) return;
+  const list = App.addresses().slice();
+  const def = F('f5').classList.contains('on');
+  const item = { id: id || ('ad' + Date.now()), name: F('f1').value, phone: F('f2').value, region: F('f3').value, detail: F('f4').value, city: /长沙/.test(F('f3').value) ? '长沙' : /重庆/.test(F('f3').value) ? '重庆' : '其他', def };
+  if (def) list.forEach(x => x.def = false);
+  if (id) { const i = list.findIndex(x => x.id === id); list[i] = item; } else list.push(item);
+  App.Store.set('addresses', list); App.setAddress(item.id);
+  App.toast('地址已保存', 'check');
+  setTimeout(() => location.href = App.q('return') || 'address.html', 700);
+});
+</script>
+</body>
+</html>

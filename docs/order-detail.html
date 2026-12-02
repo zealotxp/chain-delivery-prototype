@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>订单详情 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">订单详情</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div id="od"></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const o = App.orders().find(x => x.id === (App.q('id') || 'o1')) || App.orders()[0];
+const addr = App.address();
+document.getElementById('od').innerHTML =
+  '<div class="status-hero"><div class="t">' + o.status + '</div><div class="d">' + (o.type === '快递邮寄' ? '快递一件代发，预计 2—3 天送达' : o.type === '同城快送' ? '商家正在配送，预计 30 分钟内送达' : '凭自提码到店取货') + '</div></div>' +
+  '<div class="pad"><div class="card card-pad"><div class="steps"><div class="step done"><div class="circle">1</div>下单</div><div class="step done"><div class="circle">2</div>付款分账</div><div class="step ' + (['待收货','配送中','已完成'].indexOf(o.status) >= 0 ? 'done' : '') + '"><div class="circle">3</div>发货</div><div class="step ' + (o.status === '已完成' ? 'done' : '') + '"><div class="circle">4</div>完成</div></div>' +
+  '<div class="divider"></div><div class="row" style="gap:8px"><i data-icon="truck" data-size="17"></i><span class="grow small">' + (o.express || '物流信息更新中') + '</span><span class="tag">' + o.type + '</span></div></div></div>' +
+  '<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="b small">' + addr.name + ' ' + addr.phone + '</div><div class="small muted" style="margin-top:4px">' + addr.region + ' ' + addr.detail + '</div></div></div>' +
+  '<div class="pad" style="padding-top:0"><div class="card"><div class="section-head" style="padding:12px 14px 6px"><h3 style="font-size:14px">' + o.from + '</h3></div>' +
+  o.products.map(id => { const p = App.product(id); return '<div class="prod-row" style="padding:10px 14px"><div class="ph" data-ph="' + p.ph + '" style="width:60px;height:60px;flex:0 0 60px;background:' + DB.PH[p.ph].bg + '"></div><div class="info"><div class="b small ellipsis">' + p.name + '</div><div class="tiny muted">' + p.source + '</div><div class="between"><span class="price sm"><span class="cur">¥</span><span class="num">' + p.price + '</span></span><span class="small muted">×1</span></div></div></div>'; }).join('') +
+  '<div class="card-pad"><div class="amount-rows"><div class="arow"><span>订单编号</span><span class="v">' + o.no + '</span></div><div class="arow"><span>下单时间</span><span class="v">' + o.time + '</span></div><div class="arow total"><span>实付金额</span><span class="v">¥' + o.total + '</span></div></div></div></div></div>' +
+  '<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="between"><div class="b">本单分账明细</div><span class="tag green">已实时拆分</span></div><div style="margin-top:8px">' + App.splitRows(App.split(o.total, o.type === '同城快送' ? 'merchant' : 'chain')) + '</div><div class="tiny muted" style="margin-top:8px">比例为会议举例值，仅用于原型演示</div></div></div>' +
+  '<div class="pad"><div class="btn-row"><button class="btn line" data-toast="已联系在线客服（原型演示）">联系客服</button><a class="btn" href="category.html">再次购买</a></div></div>';
+App.refresh();
+</script>
+</body>
+</html>

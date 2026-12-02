@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>门店详情 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">门店详情</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-footer">
+<div id="storeTop"></div>
+<div class="section-head" style="padding-top:4px"><h3>本店商品</h3><span class="small muted">以同城快送为主</span></div>
+<div id="storeGoods"></div>
+<div style="padding:12px 16px 24px"><div class="notice"><i data-icon="info"></i><span>入驻商户仅售卖自有合规商品；默认不得调取供应链商品（条件开放取决于第三方分账能力）。产生订单后按约定比例被连锁店抽成，余额归商户。</span></div></div>
+    </div>
+<div class="footer-bar"><button class="btn line" data-toast="已为您拨通商家电话（原型演示）" data-toast-icon="phone"><i data-icon="phone"></i> 联系商家</button><a class="btn" href="cart.html"><i data-icon="cart"></i> 去购物车</a></div>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const s = App.store(App.q('id') || 's1');
+document.getElementById('storeTop').innerHTML =
+  '<div class="store-hero"><div class="ph" data-ph="' + s.ph + '" style="height:100%"></div><div class="overlay"><div style="font-size:20px;font-weight:800">' + s.name + '</div><div class="small" style="margin-top:4px;opacity:.9">★ ' + s.score + ' · ' + s.dist + 'km · ' + s.eta + '达 · 起送 ¥' + s.min + '</div></div></div>' +
+  '<div class="pad"><div class="card card-pad"><div class="row" style="gap:8px;flex-wrap:wrap">' + s.tags.map(t => '<span class="tag brand">' + t + '</span>').join('') + '<span class="tag green">商家自送 / 达达快送</span></div><div class="small muted" style="margin-top:10px">📢 ' + s.notice + '</div><div class="divider"></div><div class="row between small"><span class="muted">营业时间</span><span>09:00 — 21:00</span></div><div class="row between small" style="margin-top:6px"><span class="muted">所属连锁店</span><span>' + DB.SETTINGS.chainName + '</span></div></div></div>';
+document.getElementById('storeGoods').innerHTML = s.products.map(id => {
+  const p = App.product(id);
+  return '<div class="prod-row"><div class="ph" data-ph="' + p.ph + '" style="width:92px;height:92px;flex:0 0 92px;background:' + DB.PH[p.ph].bg + '"></div><div class="info"><div><a class="b small" href="product.html?id=' + p.id + '">' + p.name + '</a><div class="tiny muted" style="margin-top:3px">' + p.sub + '</div><div class="tiny muted" style="margin-top:4px">' + p.delivery.join(' / ') + '</div></div><div class="between"><span class="price sm"><span class="cur">¥</span><span class="num">' + p.price + '</span></span><button class="btn sm ghost" data-add="' + p.id + '">加入购物车</button></div></div></div>';
+}).join('');
+document.getElementById('storeGoods').addEventListener('click', e => {
+  const b = e.target.closest('[data-add]'); if (b) App.addCart(b.dataset.add, 1);
+});
+App.refresh();
+</script>
+</body>
+</html>

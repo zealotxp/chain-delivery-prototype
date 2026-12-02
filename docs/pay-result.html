@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>支付成功 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"></div><div class="nav-title">支付成功</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="result-icon"><i data-icon="check" data-size="40"></i></div>
+<div class="center"><div class="b" style="font-size:18px">支付成功</div><div class="small muted" style="margin-top:5px">订单号 <span id="no"></span></div><div class="price" style="margin-top:10px"><span class="cur">¥</span><span class="num" id="total"></span></div></div>
+<div class="card" style="margin:18px 16px 0"><div class="card-pad"><div class="between"><div class="b">实时分账明细</div><span class="tag green">已完成</span></div><div class="small muted" style="margin:5px 0 10px">付款即拆分，资金全程不经平台账户</div><div id="split"></div></div></div>
+<div class="pad"><div class="notice info"><i data-icon="info"></i><span>分账比例取会议举例值（平台 2%、连锁店对商户 10%，供应商货款为示意值），正式比例待双方确认。第三方分账通道由平台统一对接。</span></div></div>
+<div class="pad" style="padding-top:4px"><div class="steps"><div class="step done"><div class="circle">1</div>用户付款</div><div class="step done"><div class="circle">2</div>实时分账</div><div class="step"><div class="circle">3</div>履约配送</div><div class="step"><div class="circle">4</div>确认收货</div></div></div>
+<div class="pad"><div class="btn-row"><a class="btn line" href="home.html">返回首页</a><a class="btn" href="orders.html">查看订单</a></div></div>
+<div class="pad" style="padding-top:0"><a class="btn block ghost" href="gift-send.html">把这份好礼也送给朋友 →</a></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": false});
+document.getElementById('no').textContent = App.q('no') || 'CD202612020099';
+const total = Number(App.q('total') || 268);
+document.getElementById('total').textContent = total.toFixed(2);
+document.getElementById('split').innerHTML = App.splitRows(App.split(total, App.q('scene') === 'merchant' ? 'merchant' : 'chain'));
+App.refresh();
+</script>
+</body>
+</html>

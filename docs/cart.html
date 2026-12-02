@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>购物车 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">购物车</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-footer">
+<div class="pad" style="padding-bottom:0"><div class="notice brand"><i data-icon="cart"></i><span>原型假设：购物车入口位于首页右下悬浮按钮、商品详情底栏与「我的」页，对应文档待补充项 #9。</span></div></div>
+<div id="cartList"></div>
+<div class="section-head"><h3>为你推荐</h3></div>
+<div class="prod-grid" id="recommend"></div>
+    </div>
+<div class="footer-bar"><div class="footer-price"><div class="v">¥<span data-cart-total>0</span></div><div class="t">合计（不含运费）</div></div><a class="btn lg" href="order-confirm.html">去结算</a></div>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+function renderCart() {
+  const c = App.cart();
+  const box = document.getElementById('cartList');
+  if (!c.length) {
+    box.innerHTML = '<div class="empty"><div class="ph square" data-ph="cart"></div><div class="t">购物车还是空的</div><div class="d">去逛逛本店精品吧</div><a class="btn sm ghost" style="margin-top:14px" href="home.html">去首页</a></div>';
+  } else {
+    box.innerHTML = '<div style="padding:10px 16px 0"><div class="card">' + c.map(x => {
+      const p = App.product(x.id);
+      return '<div class="prod-row" style="border-radius:0"><span class="checkbox on" data-check="' + p.id + '"><i data-icon="check"></i></span>' +
+        '<div class="ph" data-ph="' + p.ph + '" style="width:76px;height:76px;flex:0 0 76px;background:' + DB.PH[p.ph].bg + '"></div>' +
+        '<div class="info"><div><div class="b small ellipsis">' + p.name + '</div><div class="tiny muted" style="margin-top:3px">' + p.source + ' · ' + p.delivery.join('/') + '</div></div>' +
+        '<div class="between"><span class="price sm"><span class="cur">¥</span><span class="num">' + p.price + '</span></span>' +
+        '<span class="row" style="gap:8px"><span class="stepper" data-stepper data-id="' + p.id + '"><button data-step="-1">−</button><input value="' + x.qty + '" readonly data-min="1"><button data-step="1">+</button></span>' +
+        '<button class="tiny muted" data-del="' + p.id + '"><i data-icon="trash" data-size="15"></i></button></span></div></div></div>';
+    }).join('') + '</div></div>';
+  }
+  document.getElementById('recommend').innerHTML = DB.PRODUCTS.slice(4, 8).map(p => App.productCard(p)).join('');
+  App.renderCartBadge(); App.mountIcons(); App.mountPh();
+}
+document.getElementById('cartList').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del) { App.Store.set('cart', App.cart().filter(x => x.id !== del.dataset.del)); renderCart(); App.toast('已移出购物车'); }
+});
+document.getElementById('cartList').addEventListener('change', e => {
+  const box = e.target.closest('[data-stepper]'); if (!box) return;
+  const c = App.cart(), hit = c.find(x => x.id === box.dataset.id);
+  if (hit) { hit.qty = Number(box.querySelector('input').value); App.Store.set('cart', c); App.renderCartBadge(); }
+});
+renderCart();
+</script>
+</body>
+</html>

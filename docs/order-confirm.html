@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>确认订单 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">确认订单</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-footer">
+<div class="pad"><a class="card" id="addrCard" href="address.html?select=1&amp;return=order-confirm.html" style="display:flex;gap:10px;padding:14px;align-items:center"></a></div>
+<div class="pad" style="padding-top:0"><div class="card"><div class="section-head" style="padding:12px 14px 6px"><h3 style="font-size:14px">商品清单</h3></div><div id="confirmItems"></div></div></div>
+<div class="pad" style="padding-top:0"><div class="card"><div class="card-pad" style="padding-bottom:6px"><div class="b">配送方式</div><div class="small muted" style="margin-top:3px">系统按收货地址自动判定可用方式</div></div><div class="radio-group" id="deliveryBox" style="padding:0 16px 12px"></div><div id="deliveryTip" style="padding:0 16px 14px"></div></div></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="field" style="padding:0 0 10px;border:0"><label>订单备注</label><input id="remark" placeholder="选填：口味、送达时间等"></div><div class="divider" style="margin:0 0 8px"></div><div class="amount-rows" id="amount"></div></div></div>
+<div class="pad" style="padding-top:0"><div class="notice green"><i data-icon="shield"></i><span><b>资金合规</b>：付款即由第三方分账通道实时拆分，平台、连锁店、供应商、商户按预设比例直达各自账户，总平台不经手交易资金（规避二清）。</span></div></div>
+    </div>
+<div class="footer-bar"><div class="footer-price"><div class="v">¥<span id="footTotal">0</span></div><div class="t">应付合计</div></div><button class="btn lg" id="submitOrder">提交订单</button></div>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const addr = App.address();
+const items = App.cart().length ? App.cart() : [{ id: 'p1', qty: 1 }];
+const goods = items.map(x => ({ p: App.product(x.id), qty: x.qty }));
+const goodsTotal = goods.reduce((s, x) => s + x.p.price * x.qty, 0);
+const opts = App.deliveryOptions(addr, goods.map(x => x.p));
+let chosen = opts[0] && opts[0].id;
+document.getElementById('addrCard').innerHTML = '<span class="li-icon"><i data-icon="location"></i></span><span class="grow"><div><span class="b">' + addr.name + ' ' + addr.phone + '</span>' + (addr.def ? '<span class="tag brand" style="margin-left:6px">默认</span>' : '') + '</div><div class="li-sub">' + addr.region + ' ' + addr.detail + '</div></span><span class="li-arrow"><i data-icon="right"></i></span>';
+document.getElementById('confirmItems').innerHTML = goods.map(x =>
+  '<div class="prod-row" style="padding:10px 14px"><div class="ph" data-ph="' + x.p.ph + '" style="width:60px;height:60px;flex:0 0 60px;background:' + DB.PH[x.p.ph].bg + '"></div>' +
+  '<div class="info"><div class="b small ellipsis">' + x.p.name + '</div><div class="tiny muted">' + x.p.source + '</div><div class="between"><span class="price sm"><span class="cur">¥</span><span class="num">' + x.p.price + '</span></span><span class="small muted">×' + x.qty + '</span></div></div></div>').join('');
+const names = { fast: '同城快送', pick: '到店自提', express: '快递邮寄' };
+const descs = { fast: '商家自送 / 第三方配送 · 约 30 分钟', pick: '凭自提码到店取货 · 免运费', express: '供应链一件代发 · 全国可达' };
+document.getElementById('deliveryBox').innerHTML = opts.map((o, i) =>
+  '<label class="radio-line" style="border-top:' + (i ? '1px solid var(--line)' : '0') + '"><span class="radio-dot ' + (i === 0 ? 'on' : '') + '" data-value="' + o.id + '"></span><span class="grow"><span class="b small">' + o.name + '</span><div class="tiny muted">' + o.desc + '</div></span><span class="tag ' + (o.id === 'fast' ? 'brand' : 'gray') + '">' + (o.id === 'express' ? '¥8' : '¥0') + '</span></label>').join('');
+document.getElementById('deliveryTip').innerHTML = opts.length < 3
+  ? '<div class="notice warn"><i data-icon="warn"></i><span>' + (addr.city !== '长沙'
+      ? '收货地址在 ' + addr.city + '，与门店不同城，已自动屏蔽同城快送与到店自提，仅保留快递邮寄（原型采用「自动屏蔽 + 说明」方案，对应待确认项 #10）。'
+      : '当前商品含供应链一件代发商品（仅支持快递），已自动屏蔽同城快送与到店自提；需要快送请到「附近快送」下单。') + '</span></div>'
+  : '<div class="small muted">人在外地也可为本地亲友代买：以交货地址为中心判定，与下单人当前站位无关。</div>';
+let freight = chosen === 'express' ? 8 : 0;
+function renderAmount() {
+  document.getElementById('amount').innerHTML =
+    '<div class="arow"><span>商品金额</span><span class="v">¥' + goodsTotal.toFixed(2) + '</span></div>' +
+    '<div class="arow"><span>配送费（' + names[chosen] + '）</span><span class="v">¥' + freight.toFixed(2) + '</span></div>' +
+    '<div class="arow"><span>优惠</span><span class="v">-¥0.00</span></div>' +
+    '<div class="arow total"><span>应付合计</span><span class="v">¥' + (goodsTotal + freight).toFixed(2) + '</span></div>';
+  document.getElementById('footTotal').textContent = (goodsTotal + freight).toFixed(0);
+}
+document.getElementById('deliveryBox').addEventListener('radiochange', e => { chosen = e.detail.value; freight = chosen === 'express' ? 8 : 0; renderAmount(); });
+renderAmount();
+document.getElementById('submitOrder').addEventListener('click', () => {
+  const no = 'CD' + Date.now().toString().slice(-10);
+  const total = goodsTotal + freight;
+  const scene = goods.some(x => x.p.source === '本地商户') ? 'merchant' : 'chain';
+  App.addOrder({ id: 'n' + no, no, status: '待发货', type: names[chosen], products: goods.map(x => x.p.id), total, time: new Date().toLocaleString('zh-CN'), from: DB.SETTINGS.chainName, express: '', new: true, scene });
+  App.Store.set('lastOrder', { no, total, scene, goods: goods.map(x => ({ name: x.p.name, qty: x.qty, price: x.p.price })) });
+  App.sheet('确认支付', '<div class="center" style="padding:6px 0 16px"><div class="tiny muted">订单号 ' + no + '</div><div class="price" style="margin:8px 0"><span class="cur">¥</span><span class="num" style="font-size:30px">' + total.toFixed(2) + '</span></div><div class="small muted">微信支付（模拟）· 付款即实时分账</div></div><button class="btn block lg" id="payNow">确认付款 ¥' + total.toFixed(2) + '</button>');
+  document.getElementById('payNow').addEventListener('click', () => {
+    App.Store.set('cart', []);
+    location.href = 'pay-result.html?no=' + no + '&total=' + total + '&scene=' + scene;
+  });
+});
+App.refresh();
+</script>
+</body>
+</html>

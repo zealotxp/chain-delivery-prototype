@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>我的 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"></div><div class="nav-title">我的</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-tabbar">
+<div class="mine-head"><div class="avatar">👤</div><div class="grow"><div class="n">王先生</div><div class="d">微信用户 · 长沙岳麓连锁店会员</div></div><a href="location.html" style="opacity:.9"><i data-icon="location" data-size="20"></i></a></div>
+<div class="order-entries">
+  <a href="orders.html?status=待付款"><i data-icon="wallet"></i>待付款</a>
+  <a href="orders.html?status=待发货"><i data-icon="package"></i>待发货</a>
+  <a href="orders.html?status=待收货"><i data-icon="truck"></i>待收货<span class="cnt">2</span></a>
+  <a href="orders.html?status=已完成"><i data-icon="check"></i>已完成</a>
+</div>
+<div class="pad"><a class="card" style="display:flex;align-items:center;gap:12px;padding:14px" href="orders.html"><span class="li-icon"><i data-icon="list"></i></span><span class="grow b">我的订单</span><span class="small muted">查看全部</span><i data-icon="right" data-size="16"></i></a></div>
+<div class="pad" style="padding-top:0"><div class="list">
+  <a class="list-item" href="address.html"><span class="li-icon"><i data-icon="location"></i></span><span class="grow b">收货地址</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+  <a class="list-item" href="cart.html"><span class="li-icon"><i data-icon="cart"></i></span><span class="grow b">购物车</span><span class="small muted" data-cart-count>0</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+  <a class="list-item" href="gift-card.html"><span class="li-icon"><i data-icon="card"></i></span><span class="grow b">我的礼品卡</span><span class="small muted">3 张</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+  <a class="list-item" href="gift-book.html"><span class="li-icon"><i data-icon="book"></i></span><span class="grow b">礼品册兑换</span><span class="small muted">扫码 / 刮码</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+  <a class="list-item" href="gift-receive.html"><span class="li-icon"><i data-icon="gift"></i></span><span class="grow b">我收到的礼物</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+</div></div>
+<div class="pad" style="padding-top:0"><div class="list">
+  <a class="list-item" href="merchant-join.html"><span class="li-icon"><i data-icon="store"></i></span><span class="grow b">商户入驻申请</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+  <a class="list-item" href="location.html"><span class="li-icon"><i data-icon="refresh"></i></span><span class="grow b">定位 / 区县演示切换</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+  <a class="list-item" href="index.html"><span class="li-icon"><i data-icon="info"></i></span><span class="grow b">原型总览与需求假设</span><span class="li-arrow"><i data-icon="right"></i></span></a>
+</div></div>
+<div style="padding:4px 16px 24px" class="small muted center">乡味直达 · V1.0 交互原型（演示数据）</div>
+    </div>
+<nav class="tabbar">
+<a data-tab="home" href="home.html"><i data-icon="home"></i><span>首页</span></a>
+<a data-tab="category" href="category.html"><i data-icon="grid"></i><span>分类</span></a>
+<a data-tab="nearby" href="nearby.html"><i data-icon="nearby"></i><span>附近快送</span></a>
+<a data-tab="life" href="life.html"><i data-icon="life"></i><span>生活区</span></a>
+<a data-tab="mine" href="mine.html"><i data-icon="mine"></i><span>我的</span></a>
+</nav>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"tab": "mine", "back": false});
+App.renderCartBadge();
+</script>
+</body>
+</html>

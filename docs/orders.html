@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>我的订单 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">我的订单</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="chips" id="statusChips" style="background:#fff;margin-bottom:10px">
+  <span class="chip active" data-value="全部">全部</span><span class="chip" data-value="待付款">待付款</span><span class="chip" data-value="待发货">待发货</span><span class="chip" data-value="待收货">待收货</span><span class="chip" data-value="配送中">配送中</span><span class="chip" data-value="已完成">已完成</span>
+</div>
+<div id="orderList"></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+let cur = App.q('status') || '全部';
+function renderOrders() {
+  document.querySelectorAll('#statusChips .chip').forEach(c => c.classList.toggle('active', c.dataset.value === cur));
+  const list = App.orders().filter(o => cur === '全部' || o.status === cur);
+  document.getElementById('orderList').innerHTML = list.map(o =>
+    '<div class="card" style="margin:0 16px 10px"><div class="card-pad" style="padding:12px 14px"><div class="between"><span class="small muted">' + o.no + '</span><span class="tag ' + (o.status === '已完成' ? 'gray' : 'brand') + '">' + o.status + '</span></div>' +
+    o.products.map(id => { const p = App.product(id); return '<div class="row" style="gap:10px;padding:10px 0 0"><div class="ph" data-ph="' + p.ph + '" style="width:56px;height:56px;flex:0 0 56px;background:' + DB.PH[p.ph].bg + '"></div><div class="grow"><div class="b small ellipsis">' + p.name + '</div><div class="tiny muted">' + o.from + ' · ' + o.type + '</div></div><span class="price sm"><span class="cur">¥</span><span class="num">' + p.price + '</span></span></div>'; }).join('') +
+    '<div class="between" style="margin-top:12px"><span class="tiny muted">' + o.time + '</span><span class="small">合计 <b class="price">¥' + o.total + '</b></span></div>' +
+    '<div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><a class="btn sm line" href="order-detail.html?id=' + o.id + '">查看详情</a>' +
+    (o.status === '待付款' ? '<button class="btn sm" data-toast="原型演示：调起微信支付">去支付</button>' : '<a class="btn sm ghost" href="category.html">再次购买</a>') + '</div></div></div>').join('') ||
+    '<div class="empty"><div class="ph square" data-ph="box"></div><div class="t">暂无' + cur + '订单</div><div class="d">去首页挑点本地好货吧</div></div>';
+  App.refresh();
+}
+document.getElementById('statusChips').addEventListener('chipchange', e => { cur = e.detail.value; renderOrders(); });
+renderOrders();
+</script>
+</body>
+</html>

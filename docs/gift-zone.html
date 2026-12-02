@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>送礼专区 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">送礼专区</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="status-hero" style="background:linear-gradient(135deg,#B9802F,#E0AC55);padding:18px 16px"><div class="t">送礼解决方案</div><div class="d">按预算档位 + 收礼人标签，帮你快点做决定</div></div>
+<div class="chips" id="levelChips" style="background:#fff"><span class="chip active" data-value="all">全部档位</span><span class="chip" data-value="100">100元</span><span class="chip" data-value="200">200元</span><span class="chip" data-value="300">300元</span><span class="chip" data-value="400">400元</span><span class="chip" data-value="500">500元</span></div>
+<div class="chips" id="tagChips" style="background:#fff;padding-top:0"><span class="chip active" data-value="all">全部人群</span><span class="chip" data-value="送长辈">送长辈</span><span class="chip" data-value="送领导">送领导</span><span class="chip" data-value="女士">女士</span><span class="chip" data-value="男士">男士</span><span class="chip" data-value="朋友">朋友</span></div>
+<div class="pad"><div class="card" style="padding:14px"><div class="between"><div><div class="b" id="planTitle">推荐方案</div><div class="small muted" id="planDesc" style="margin-top:4px">已按标签筛选，减少选择犹豫</div></div><span class="tag gold">标签筛选</span></div><button class="btn sm ghost" id="planBtn" style="margin-top:12px"><i data-icon="sparkles"></i> 一键生成送礼方案</button></div></div>
+<div class="section-head"><h3>档位内商品</h3><span class="small muted" id="cnt"></span></div>
+<div class="prod-grid" id="grid"></div>
+<div style="padding:12px 16px 24px"><div class="notice brand"><i data-icon="info"></i><span>商品在上架时标注价格档位与适用人群标签，专区以标签筛选逻辑推荐（会议明确「也不是完全是 AI」）。</span></div></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+let lv = App.q('level') || 'all', tg = 'all';
+if (lv !== 'all') document.querySelectorAll('#levelChips .chip').forEach(c => c.classList.toggle('active', c.dataset.value === lv));
+function render() {
+  const list = DB.PRODUCTS.filter(p => (lv === 'all' || String(p.level) === lv) && (tg === 'all' || p.tags.indexOf(tg) >= 0));
+  document.getElementById('cnt').textContent = list.length + ' 件';
+  document.getElementById('planTitle').textContent = (lv === 'all' ? '全档位' : lv + ' 元档') + ' · ' + (tg === 'all' ? '通用' : tg) + '推荐';
+  document.getElementById('planDesc').textContent = list.length ? '为你筛出 ' + list.length + ' 款，首选「' + list[0].name + '」' : '该组合暂无商品，换个标签试试';
+  document.getElementById('grid').innerHTML = list.map(p => App.productCard(p)).join('') || '<div class="empty" style="grid-column:1/-1"><div class="t">暂无匹配商品</div></div>';
+  App.refresh();
+}
+document.getElementById('levelChips').addEventListener('chipchange', e => { lv = e.detail.value; render(); });
+document.getElementById('tagChips').addEventListener('chipchange', e => { tg = e.detail.value; render(); });
+document.getElementById('planBtn').addEventListener('click', () => {
+  const list = DB.PRODUCTS.filter(p => (lv === 'all' || String(p.level) === lv) && (tg === 'all' || p.tags.indexOf(tg) >= 0));
+  if (!list.length) return App.toast('当前组合暂无商品', 'warn');
+  App.sheet('为你生成的送礼方案', '<div class="notice brand" style="margin-bottom:12px"><i data-icon="gift"></i><span>预算 ' + (lv === 'all' ? '不限' : lv + ' 元') + ' · 收礼人 ' + (tg === 'all' ? '通用' : tg) + '</span></div>' +
+    '<div class="list-item" style="padding:10px 0"><span class="li-icon"><i data-icon="check"></i></span><span class="grow"><span class="b small">' + list[0].name + '</span><div class="li-sub">¥' + list[0].price + ' · ' + list[0].tags.join(' / ') + '</div></span></div>' +
+    (list[1] ? '<div class="list-item" style="padding:10px 0"><span class="li-icon"><i data-icon="check"></i></span><span class="grow"><span class="b small">' + list[1].name + '</span><div class="li-sub">¥' + list[1].price + ' · 备选</div></span></div>' : '') +
+    '<a class="btn block lg" style="margin-top:14px" href="gift-send.html?id=' + list[0].id + '">就选它，付款后送朋友</a>');
+});
+render();
+</script>
+</body>
+</html>

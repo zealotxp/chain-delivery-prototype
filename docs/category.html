@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>分类 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"></div><div class="nav-title">分类</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-tabbar">
+<div class="cat-layout" style="height:100%">
+  <div class="cat-side" id="catSide"></div>
+  <div class="cat-main">
+    <div style="padding:12px 12px 4px"><a class="search-box" href="search.html"><i data-icon="search"></i><span class="muted small">搜索土特产 / 礼品 / 门店</span></a></div>
+    <div class="chips" style="padding:8px 12px">
+      <a class="chip" href="gift-zone.html?level=100">100元档</a>
+      <a class="chip" href="gift-zone.html?level=200">200元档</a>
+      <a class="chip" href="gift-zone.html?level=300">300元档</a>
+      <a class="chip" href="gift-zone.html?level=500">500元档</a>
+    </div>
+    <div class="section-head" style="padding:8px 12px 8px"><h3 id="catTitle">全部分类</h3><span class="small muted" id="catCount"></span></div>
+    <div class="prod-grid" style="padding:0 12px" id="catGrid"></div>
+    <div style="padding:12px"><div class="notice"><i data-icon="info"></i><span>分类页呈现连锁店全部上架商品（自有 + 全国供应链），以快递邮寄 / 一件代发为主。上下架由连锁店自主决定。</span></div></div>
+  </div>
+</div>
+    </div>
+<nav class="tabbar">
+<a data-tab="home" href="home.html"><i data-icon="home"></i><span>首页</span></a>
+<a data-tab="category" href="category.html"><i data-icon="grid"></i><span>分类</span></a>
+<a data-tab="nearby" href="nearby.html"><i data-icon="nearby"></i><span>附近快送</span></a>
+<a data-tab="life" href="life.html"><i data-icon="life"></i><span>生活区</span></a>
+<a data-tab="mine" href="mine.html"><i data-icon="mine"></i><span>我的</span></a>
+</nav>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"tab": "category", "back": false});
+let cur = App.q('cat') || 'all';
+document.getElementById('catSide').innerHTML = DB.CATEGORIES.map(c =>
+  '<a href="#" data-cat="' + c.id + '" class="' + (c.id === cur ? 'active' : '') + '">' + c.name + '</a>').join('');
+function renderCat(cat) {
+  cur = cat;
+  document.querySelectorAll('#catSide a').forEach(a => a.classList.toggle('active', a.dataset.cat === cat));
+  const c = DB.CATEGORIES.find(x => x.id === cat);
+  document.getElementById('catTitle').textContent = c.name;
+  let list = cat === 'all' ? DB.PRODUCTS : DB.PRODUCTS.filter(p => p.cat === cat || (cat === 'gift' && p.tags.length));
+  if (cat === 'gift') list = DB.PRODUCTS.filter(p => p.tags.some(t => t.indexOf('送') >= 0));
+  document.getElementById('catCount').textContent = list.length + ' 件商品';
+  document.getElementById('catGrid').innerHTML = list.map(p => App.productCard(p)).join('') ||
+    '<div class="empty" style="grid-column:1/-1"><div class="t">该分类暂无上架商品</div></div>';
+  App.refresh();
+}
+document.getElementById('catSide').addEventListener('click', e => {
+  const a = e.target.closest('[data-cat]'); if (!a) return; e.preventDefault(); renderCat(a.dataset.cat);
+});
+renderCat(cur);
+</script>
+</body>
+</html>

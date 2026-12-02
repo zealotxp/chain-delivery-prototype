@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>图文详情 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">图文详情</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div id="art"></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const a = App.article(App.q('id') || 'a1');
+document.getElementById('art').innerHTML =
+  App.phHtml(a.ph, 'wide') +
+  '<div class="card" style="margin:10px 16px;border-radius:12px"><div class="card-pad"><div style="font-size:19px;font-weight:800;line-height:1.5">' + a.title + '</div><div class="row between" style="margin-top:10px"><span class="tag green">' + a.source + '</span><span class="tiny muted">' + a.date + '</span></div></div></div>' +
+  '<div class="article-body" style="margin:10px 16px;border-radius:12px">' +
+  '<p>' + a.summary + '这一方水土的物产与节令，总是紧紧贴在一起：什么时候上山、什么时候下窖、什么时候把第一筐货挑到集上，老辈人心里都有一本账。</p>' +
+  '<h3>一、从产地到餐桌</h3><p>各区县的土特产先统一归集至供应链，由本区县连锁店提调上架。首页只放连锁店自主筛选的精品，分类页则是全量商品；想快一点拿到手，就去「附近快送」找身边的入驻门店。</p>' +
+  '<div class="ph wide" data-ph="' + a.ph + '" style="margin:6px 0 18px"></div>' +
+  '<h3>二、把本地的故事讲给外来的人</h3><p>生活区由平台与当地连锁店官方发布，可对接文旅部门免费接入宣传内容。出差或旅游途中翻一翻，知道这里有什么可看、可吃、可带走。</p>' +
+  '<p class="small muted">本栏目为纯图文展示，不开放用户发帖与评论，也不承载交易功能。</p></div>' +
+  '<div class="pad"><a class="btn block line" href="life.html">返回生活区</a></div>';
+App.refresh();
+</script>
+</body>
+</html>

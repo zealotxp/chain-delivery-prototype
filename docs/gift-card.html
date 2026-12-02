@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>我的礼品卡 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">我的礼品卡</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="status-hero" style="background:linear-gradient(135deg,#C0492F,#8C2D29);padding:18px 16px"><div class="t">礼品卡包</div><div class="d">线上电子卡 · 可自用 / 可赠送（规则待需求方确认）</div></div>
+<div id="cardList" style="padding-top:12px"></div>
+<div class="pad"><div class="notice"><i data-icon="info"></i><span><b>原型假设</b>：文档仅提及线上礼品卡，未展开面额、购买、赠送、核销规则。此处默认面额 100 / 200 / 500 元，有效期 12 个月，余额可多次使用，对应待确认项 #12。</span></div></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+function renderCards() {
+  const list = App.Store.get('giftCards', DB.GIFT_CARDS);
+  document.getElementById('cardList').innerHTML = list.map(c =>
+    '<div class="gc-card ' + (c.state === '已用完' ? 'dim' : '') + '"><div class="row between"><div><div class="tiny" style="opacity:.85">乡味直达 · 电子礼品卡</div><div class="face" style="margin-top:6px">¥' + c.face + '</div></div><span class="tag" style="background:rgba(255,255,255,.22);color:#fff">' + c.state + '</span></div>' +
+    '<div class="row between" style="margin-top:16px;font-size:12px;opacity:.92"><span>' + c.no + '</span><span>余额 ¥' + c.balance + '</span></div><div class="tiny" style="opacity:.75;margin-top:4px">有效期至 ' + c.expire + '</div></div>').join('') +
+    '<div class="pad"><div class="btn-row"><button class="btn line" id="buyCard">购买礼品卡</button><a class="btn" href="gift-send.html?id=p4">赠送给朋友</a></div></div>';
+  document.getElementById('buyCard').addEventListener('click', () => {
+    App.sheet('购买电子礼品卡', '<div class="small muted" style="margin-bottom:10px">选择面额，付款后即时存入卡包（模拟）</div>' +
+      '<div class="radio-group" id="faceGroup">' + [100, 200, 500].map((f, i) => '<label class="radio-line"><span class="radio-dot ' + (i === 0 ? 'on' : '') + '" data-value="' + f + '"></span><span class="grow b">¥' + f + ' 面额</span><span class="small muted">12 个月有效</span></label>').join('') + '</div>' +
+      '<button class="btn block lg" style="margin-top:14px" id="doBuy">确认购买</button>');
+    let face = 100;
+    document.getElementById('faceGroup').addEventListener('radiochange', e => face = Number(e.detail.value));
+    document.getElementById('doBuy').addEventListener('click', () => {
+      const list = App.Store.get('giftCards', DB.GIFT_CARDS).slice();
+      list.unshift({ id: 'gc' + Date.now(), face, balance: face, no: 'GC 2026 1202 ' + String(list.length + 1).padStart(4, '0'), expire: '2027-12-02', state: '可使用' });
+      App.Store.set('giftCards', list); App.closeSheet(); App.toast('¥' + face + ' 礼品卡已存入卡包', 'check');
+      renderCards(); App.refresh();
+    });
+  });
+  App.refresh();
+}
+renderCards();
+</script>
+</body>
+</html>

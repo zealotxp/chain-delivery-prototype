@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>礼品册兑换 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">礼品册兑换</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="book-card" style="margin-top:12px"><div class="top"><div class="ph" data-ph="book" style="height:100%"></div></div><div class="card-pad"><div class="between"><div class="b" style="font-size:16px">乡味直达 · 200 元档礼品册</div><span class="tag gold">线下实体册</span></div><div class="small muted" style="margin-top:6px;line-height:1.8">预印刷统一商品图、二维码与刮刮密码；购买方付款后由后台激活，同档位 20—30 款商品任选一款。</div></div></div>
+<div class="pad"><div class="card card-pad"><div class="b">第 1 步 · 扫码进入</div><div class="small muted" style="margin:6px 0 12px">扫描册内二维码（原型用按钮模拟）</div><button class="btn block" id="scanBtn"><i data-icon="scan"></i> 模拟扫码</button>
+<div id="scanResult" style="display:none;margin-top:14px"><div class="notice green" style="margin-bottom:4px"><i data-icon="check"></i><span>扫码成功，册号 HB-200-0271，状态：已激活</span></div>
+<div class="b" style="margin-top:12px">第 2 步 · 刮开密码并录入</div><div class="scratch"><div class="code"></div><div class="cover">点击刮开涂层</div></div>
+<div class="field" style="border:1px solid var(--line);border-radius:9px"><input id="codeInput" placeholder="录入刮出的密码，如 HB-2026-8888"></div><button class="btn block lg" style="margin-top:12px" id="verifyBtn">校验并进入选礼</button></div></div></div>
+<div class="pad" style="padding-top:0"><div class="notice warn"><i data-icon="warn"></i><span>未激活的册子仅作样品 / 宣传展示，无法兑换。<button class="btn sm line" style="margin-top:8px" data-toast="该册尚未激活，请联系购买方">查看未激活示例</button></span></div></div>
+<div class="pad" style="padding-top:0"><div class="small muted">典型场景：会议回礼、祝寿回礼；轻便易携带，收礼人自选避免送错，适合公开场合。</div></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+document.querySelector('.scratch .code').textContent = DB.BOOK_CODE;
+document.getElementById('scanBtn').addEventListener('click', () => {
+  document.getElementById('scanResult').style.display = 'block';
+  App.toast('扫码成功（模拟）', 'check');
+});
+document.getElementById('verifyBtn').addEventListener('click', () => {
+  const v = document.getElementById('codeInput').value.trim().toUpperCase();
+  if (!v) return App.toast('请先刮开并录入密码', 'warn');
+  if (v !== DB.BOOK_CODE) return App.toast('密码校验失败，请核对后重试', 'warn');
+  App.toast('校验通过，进入 200 元档商品池', 'check');
+  setTimeout(() => location.href = 'gift-book-redeem.html?level=200', 700);
+});
+</script>
+</body>
+</html>
