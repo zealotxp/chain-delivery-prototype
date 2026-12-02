@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>收货地址 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">收货地址</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="pad" style="padding-bottom:0"><div class="notice info"><i data-icon="info"></i><span>收货地址决定可用配送方式：异地地址自动屏蔽同城快送与到店自提，仅保留快递邮寄；支持为异地亲友代买。</span></div></div>
+<div id="addrList" style="padding:10px 16px"></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const selectMode = App.q('select') === '1';
+const ret = App.q('return') || 'order-confirm.html';
+const backToList = selectMode ? 'address.html?select=1&return=' + encodeURIComponent(ret) : 'address.html';
+document.getElementById('addrList').innerHTML = App.addresses().map(a =>
+  '<div class="card" style="display:flex;gap:10px;padding:14px;margin-bottom:10px;cursor:pointer" data-addr="' + a.id + '">' +
+  '<span class="li-icon"><i data-icon="location"></i></span><span class="grow"><div><span class="b">' + a.name + ' ' + a.phone + '</span>' + (a.def ? '<span class="tag brand" style="margin-left:6px">默认</span>' : '') + '</div><div class="li-sub">' + a.region + ' ' + a.detail + '</div><div class="tag ' + (a.city === '长沙' ? 'green' : 'warn') + '" style="margin-top:6px">' + (a.city === '长沙' ? '同城：可快送 / 自提 / 邮寄' : '异地：仅快递邮寄') + '</div></span>' +
+  (selectMode ? '' : '<a class="li-arrow" href="address-edit.html?id=' + a.id + '&amp;return=' + encodeURIComponent(backToList) + '"><i data-icon="edit" data-size="16"></i></a>') + '</div>').join('') +
+  '<a class="btn block" href="address-edit.html?return=' + encodeURIComponent(backToList) + '" style="margin-top:6px"><i data-icon="plus"></i> 新增收货地址</a>' +
+  (selectMode ? '<div class="notice info" style="margin-top:12px"><i data-icon="info"></i><span>选择地址后将返回「' + (ret.indexOf('order-confirm') >= 0 ? '确认订单' : ret.indexOf('gift-receive') >= 0 ? '收礼页' : ret.indexOf('gift-book-redeem') >= 0 ? '礼品册兑换' : ret) + '」。</span></div>' : '');
+document.getElementById('addrList').addEventListener('click', e => {
+  if (e.target.closest('a[href^="address-edit"]')) return;
+  const a = e.target.closest('[data-addr]'); if (!a) return;
+  App.setAddress(a.dataset.addr);
+  if (selectMode) location.href = ret;
+  else App.toast('已设为默认收货地址');
+});
+App.refresh();
+</script>
+</body>
+</html>

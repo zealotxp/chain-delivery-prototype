@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>收下礼物 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">收下礼物</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="gift-cover" style="background:linear-gradient(135deg,#C9462F,#8E2C29)"><div class="t" id="rTitle">你收到一份好礼</div><div class="d" id="rSub">来自 王先生 · 一点心意，愿你喜欢</div></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="between"><span class="b">礼物内容</span><span class="tag gold">无需询问地址</span></div><div class="row" style="gap:10px;margin-top:10px" id="rItem"></div></div></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="between"><span class="b">收货地址</span><a class="small" style="color:var(--brand)" href="address.html?select=1&amp;return=gift-receive.html">选择 / 新增</a></div><div class="small muted" style="margin-top:8px" id="rAddr"></div></div></div>
+<div id="rDone"></div>
+<div class="pad"><div class="notice green"><i data-icon="gift"></i><span>收礼人可二次转赠：不喜欢或自己用不上，可转给家人朋友，由最终收礼人填写地址。</span></div></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const send = App.Store.get('giftSend', { name: '王先生', text: '一点心意，愿你喜欢', qty: 1, pid: 'p1' });
+const p = App.product(send.pid);
+const addr = App.address();
+const done = App.Store.get('giftReceived', false);
+const fromSend = App.q('from') === 'send';
+document.getElementById('rTitle').textContent = done ? '已收下这份好礼' : '你收到一份好礼';
+document.getElementById('rSub').textContent = '来自 ' + send.name + ' · ' + send.text + (fromSend ? ' · 由微信好友转发' : '');
+document.getElementById('rItem').innerHTML = '<div class="ph" data-ph="' + p.ph + '" style="width:64px;height:64px;flex:0 0 64px;background:' + DB.PH[p.ph].bg + '"></div><div class="grow"><div class="b small">' + p.name + '</div><div class="tiny muted" style="margin-top:3px">' + p.sub + '</div><div class="tiny muted" style="margin-top:4px">共 ' + send.qty + ' 份 · 快递邮寄 / 同城按地址判定</div></div>';
+document.getElementById('rAddr').textContent = addr.name + ' ' + addr.phone + '　' + addr.region + ' ' + addr.detail;
+document.getElementById('rDone').innerHTML = done
+  ? '<div class="pad" style="padding-top:0"><div class="card card-pad center"><div class="result-icon" style="margin:6px auto 8px"><i data-icon="check" data-size="34"></i></div><div class="b">礼物已收下，订单进入履约配送</div><div class="small muted" style="margin-top:6px">可在「我的订单」查看进度</div><a class="btn sm ghost" style="margin-top:12px" href="orders.html">查看订单</a></div></div>'
+  : '<div class="pad" style="padding-top:0"><div class="btn-row"><button class="btn line lg" id="transferBtn">转赠他人</button><button class="btn lg" id="acceptBtn">填地址收下</button></div></div>';
+if (!done) {
+  document.getElementById('acceptBtn').addEventListener('click', () => {
+    App.Store.set('giftReceived', true); App.toast('已收下，订单进入履约', 'check');
+    setTimeout(() => location.reload(), 800);
+  });
+  document.getElementById('transferBtn').addEventListener('click', () => {
+    App.sheet('转赠给他人', '<div class="form"><div class="field"><label>对方称呼</label><input id="toName" placeholder="如：李叔叔"></div><div class="field"><label>留言</label><input id="toMsg" placeholder="选填"></div></div><button class="btn block lg" style="margin-top:14px" id="doTransfer">确认转赠</button><div class="small muted center" style="margin-top:10px">转赠后由最终收礼人填写地址</div>');
+    document.getElementById('doTransfer').addEventListener('click', () => {
+      App.closeSheet(); App.toast('已转赠给 ' + (document.getElementById('toName').value || '好友'), 'check');
+    });
+  });
+}
+App.refresh();
+</script>
+</body>
+</html>

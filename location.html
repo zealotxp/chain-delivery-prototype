@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>定位与区县 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">定位与区县</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="pad"><div class="notice info"><i data-icon="location"></i><span>文档规则：按实时定位的<b>距离</b>自动匹配唯一区县连锁店（不是行政区划归属，也不是附近店铺列表任选）。此页为原型演示开关，可切换三种场景查看不同页面表现。</span></div></div>
+<div class="section-head"><h3>当前定位</h3></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad" id="curRegion"></div></div>
+<div class="section-head" style="padding-top:2px"><h3>切换演示区域</h3><span class="small muted">点击即生效</span></div>
+<div class="pad" style="padding-top:0"><div id="regionList"></div></div>
+<div class="pad"><div class="card card-pad"><div class="b small">场景对照</div><div class="small muted" style="margin-top:8px;line-height:1.9">已覆盖 → 首页展示该连锁店精品，附近快送展示入驻门店<br>招商中 → 附近快送展示「某县正在招商」，不跳总平台商品页<br>异地代买 → 在收货地址选重庆地址，确认订单只剩快递邮寄</div></div></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+function render() {
+  const cur = App.region();
+  document.getElementById('curRegion').innerHTML = '<div class="row" style="gap:10px"><span class="li-icon"><i data-icon="location"></i></span><div class="grow"><div class="b">' + cur.name + '</div><div class="li-sub">' + cur.store + ' · ' + cur.desc + '</div></div><span class="tag ' + (cur.id === 'covered' ? 'green' : 'warn') + '">' + cur.state + '</span></div>';
+  document.getElementById('regionList').innerHTML = DB.REGIONS.map(r =>
+    '<div class="card" style="padding:14px;margin-bottom:10px;cursor:pointer" data-region="' + r.id + '"><div class="between"><span class="b">' + r.name + '</span><span class="tag ' + (r.id === cur.id ? 'brand' : 'gray') + '">' + (r.id === cur.id ? '当前' : r.state) + '</span></div><div class="small muted" style="margin-top:5px">' + r.desc + '</div><div class="tiny" style="color:var(--brand);margin-top:8px">点击切换 →</div></div>').join('');
+  App.refresh();
+}
+document.getElementById('regionList').addEventListener('click', e => {
+  const d = e.target.closest('[data-region]'); if (!d) return;
+  App.setRegion(d.dataset.region); App.toast('已切换定位：' + App.region().name, 'check');
+  render();
+  setTimeout(() => location.href = d.dataset.region === 'uncovered' ? 'nearby.html' : 'home.html', 800);
+});
+render();
+</script>
+</body>
+</html>

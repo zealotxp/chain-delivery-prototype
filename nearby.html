@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>附近快送 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"></div><div class="nav-title">附近快送</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-tabbar">
+<div id="nearbyTop"></div>
+<div id="nearbyContent"></div>
+    </div>
+<nav class="tabbar">
+<a data-tab="home" href="home.html"><i data-icon="home"></i><span>首页</span></a>
+<a data-tab="category" href="category.html"><i data-icon="grid"></i><span>分类</span></a>
+<a data-tab="nearby" href="nearby.html"><i data-icon="nearby"></i><span>附近快送</span></a>
+<a data-tab="life" href="life.html"><i data-icon="life"></i><span>生活区</span></a>
+<a data-tab="mine" href="mine.html"><i data-icon="mine"></i><span>我的</span></a>
+</nav>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"tab": "nearby", "back": false});
+const r = App.region();
+const topBox = document.getElementById('nearbyTop'), box = document.getElementById('nearbyContent');
+if (r.id === 'uncovered') {
+  topBox.innerHTML = '<div class="pad"><div class="notice warn"><i data-icon="warn"></i><span>当前定位：' + r.name + '。该区县暂未布局连锁店，按会议二决议不跳转总平台商品页，仅展示招商提示。</span></div></div>';
+  box.innerHTML =
+    '<div class="card" style="margin:4px 16px 14px;overflow:hidden"><div class="invest-hero"><div class="ph round" data-ph="town"></div><div class="t">' + r.name + '正在招商</div><div class="d small" style="margin-top:8px;opacity:.9">每区县仅设 1 家连锁店 · 区域独家运营</div></div>' +
+    '<div class="card-pad"><div class="b">成为' + r.name + '连锁店运营商</div><div class="small muted" style="margin-top:6px;line-height:1.8">独立经营、独立核算；自主设计区域页面、自主上下架商品；招募本地商户入驻附近快送；收益来自商品销售利润与商户抽成。</div>' +
+    '<div class="btn-row" style="margin-top:14px"><a class="btn line" href="location.html">切换定位</a><a class="btn" href="investment.html">查看招商详情</a></div></div></div>' +
+    '<div class="section-head"><h3>入驻商户申请</h3></div><div class="pad" style="padding-top:0"><a class="list-item card" href="merchant-join.html"><span class="li-icon"><i data-icon="store"></i></span><span class="grow"><span class="b">我是本地商户，申请入驻</span><div class="li-sub">食品 / 土特产类目，需支持同城快送</div></span><span class="li-arrow"><i data-icon="right"></i></span></a></div>';
+} else {
+  topBox.innerHTML = '<div class="status-hero" style="padding:18px 16px"><div class="t">附近快送 · 就近送达</div><div class="d">当前匹配：' + r.store + ' 旗下 ' + DB.STORES.length + ' 家入驻门店（含连锁店自有店铺）</div></div>' +
+    '<div class="chips" id="storeChips"><span class="chip active" data-value="all">全部</span><span class="chip" data-value="fast">支持快送</span><span class="chip" data-value="pick">支持自提</span><span class="chip" data-value="dist">3km 内</span></div>' +
+    '<div class="pad" style="padding-top:0"><div class="notice brand"><i data-icon="location"></i><span>按实时定位匹配唯一区县连锁店，不展示"附近所有店铺任选"列表；走到哪个区县即看到哪个区县的门店。</span></div></div>' +
+    '<div class="section-head" style="padding-top:2px"><h3>入驻门店</h3><span class="small muted" id="storeCount"></span></div>';
+  let filter = 'all';
+  function renderStores() {
+    let list = DB.STORES.filter(s => filter === 'all' ? true : filter === 'dist' ? s.dist <= 3 : s.tags.some(t => t.indexOf(filter === 'fast' ? '快送' : '自提') >= 0));
+    document.getElementById('storeCount').textContent = list.length + ' 家';
+    box.innerHTML = list.map(s => App.storeCard(s)).join('') || '<div class="empty"><div class="t">暂无符合条件的门店</div></div>';
+    App.refresh();
+  }
+  document.getElementById('storeChips').addEventListener('chipchange', e => { filter = e.detail.value; renderStores(); });
+  renderStores();
+}
+App.refresh();
+</script>
+</body>
+</html>

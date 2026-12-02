@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>商品详情 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">商品详情</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-footer">
+<div id="detail"></div>
+    </div>
+<div class="footer-bar">
+<a class="icon-btn" href="cart.html" style="position:relative"><i data-icon="cart" data-size="19"></i><span class="dot" data-cart-badge style="position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;line-height:16px;border-radius:999px;background:#E34D4D;color:#fff;font-size:10px;text-align:center">0</span></a>
+<button class="icon-btn" data-toast="已为您接入在线客服（原型演示）" data-toast-icon="service"><i data-icon="service" data-size="19"></i></button>
+<button class="btn ghost" id="addBtn">加入购物车</button>
+<button class="btn" id="buyBtn">立即购买</button>
+</div>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+const p = App.product(App.q('id') || 'p1');
+document.getElementById('detail').innerHTML =
+  App.phHtml(p.ph, 'wide') +
+  '<div class="card" style="margin:10px 16px;border-radius:12px"><div class="card-pad">' +
+  '<div class="between"><div class="price"><span class="cur">¥</span><span class="num">' + p.price + '</span></div><span class="old-price">¥' + p.old + '</span><span class="small muted grow" style="text-align:right">已售 ' + p.sales + '</span></div>' +
+  '<div style="font-size:17px;font-weight:700;margin-top:8px">' + p.name + '</div><div class="small muted" style="margin-top:4px">' + p.sub + '</div>' +
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="tag brand">' + p.level + ' 元档</span>' + p.tags.map(t => '<span class="tag gold">' + t + '</span>').join('') + '<span class="tag">' + p.source + '</span></div>' +
+  '</div></div>' +
+  '<div class="card" style="margin:10px 16px"><div class="list-item"><span class="li-icon"><i data-icon="truck"></i></span><span class="grow"><span class="b small">配送方式</span><div class="li-sub">' + p.delivery.join(' / ') + ' · 以收货地址判定可用方式</div></span></div>' +
+  '<a class="list-item" href="address.html"><span class="li-icon"><i data-icon="location"></i></span><span class="grow"><span class="b small">收货地址</span><div class="li-sub">支持填写异地亲友地址（异地代买）</div></span><span class="li-arrow"><i data-icon="right"></i></span></a>' +
+  '<a class="list-item" href="nearby.html"><span class="li-icon"><i data-icon="store"></i></span><span class="grow"><span class="b small">销售方</span><div class="li-sub">' + (p.source === '本地商户' ? '阿婆土菜坊（岳麓店）· 入驻商户' : DB.SETTINGS.chainName) + '</div></span><span class="li-arrow"><i data-icon="right"></i></span></a></div>' +
+  '<div class="card" style="margin:10px 16px"><div class="card-pad"><div class="b">商品详情</div><div class="small muted" style="margin-top:8px;line-height:1.9">' +
+  '产地直采，统一归集至供应链商品资料库，由本区县连锁店提调上架。商品标注价格档位与适用人群标签，用于送礼专区筛选推荐。<br>供应链商品默认快递邮寄 / 一件代发；门店自行采购入库后方可纳入同城快送。</div>' +
+  '<div class="ph wide" data-ph="' + p.ph + '" style="margin-top:12px"></div></div></div>' +
+  '<div style="margin:10px 16px"><a class="card" style="display:flex;align-items:center;gap:12px;padding:14px" href="gift-send.html?id=' + p.id + '"><span class="li-icon"><i data-icon="gift"></i></span><span class="grow"><span class="b">买来送朋友</span><div class="li-sub">付款后转发页面，收礼人自己填地址</div></span><i data-icon="right" data-size="16"></i></a></div>' +
+  '<div style="padding:0 16px 20px"><div class="notice"><i data-icon="info"></i><span>原型假设：购物车入口放在商品详情页底栏与首页右下悬浮按钮；文档对此标记为待补充。</span></div></div>';
+document.getElementById('addBtn').addEventListener('click', () => App.addCart(p.id, 1));
+document.getElementById('buyBtn').addEventListener('click', () => { App.addCart(p.id, 1); location.href = 'order-confirm.html'; });
+App.refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型总览 · 连锁店同城配送小程序平台 V1.0</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body { background:#F4F6F9; color:#1F2329; font-size:14px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:32px 24px 70px; }
+  .hero { background:linear-gradient(120deg,#E8552F,#B8402B 55%,#8E2C29); color:#fff; border-radius:20px; padding:34px 36px; box-shadow:0 16px 40px rgba(200,70,40,.2); }
+  .hero h1 { font-size:28px; font-weight:800; letter-spacing:.5px; }
+  .hero .sub { margin-top:9px; font-size:13px; opacity:.92; line-height:1.8; max-width:820px; }
+  .kpis { display:flex; gap:26px; flex-wrap:wrap; margin-top:22px; }
+  .kpi { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:12px 18px; min-width:120px; }
+  .kpi b { display:block; font-size:24px; line-height:1.2; }
+  .kpi span { font-size:11px; opacity:.9; }
+  h2 { font-size:19px; font-weight:800; margin:36px 0 14px; display:flex; align-items:center; gap:9px; }
+  h2::before { content:''; width:4px; height:18px; border-radius:2px; background:var(--brand); }
+  h2 small { font-size:12px; font-weight:400; color:var(--muted); }
+  .panel { background:#fff; border:1px solid #E7EAEF; border-radius:14px; padding:20px; box-shadow:0 4px 16px rgba(31,35,41,.04); }
+  .panel + .panel { margin-top:12px; }
+  .flow { display:flex; align-items:stretch; gap:7px; flex-wrap:wrap; margin-top:14px; }
+  .node { flex:1 1 118px; min-width:112px; background:#FAFBFC; border:1px solid #E6E9EE; border-radius:10px; padding:10px; text-align:center; }
+  .node b { display:block; font-size:12px; line-height:1.5; }
+  .node a { display:inline-block; margin-top:6px; font-size:10px; color:var(--brand); border-bottom:1px dashed var(--brand); padding-bottom:1px; }
+  .arrow { display:flex; align-items:center; color:var(--brand); font-weight:800; font-size:15px; }
+  .flow-title { font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .flow-title .n { width:22px; height:22px; border-radius:6px; background:var(--brand); color:#fff; font-size:12px; display:grid; place-items:center; }
+  .flow-desc { font-size:12px; color:var(--muted); margin-top:6px; line-height:1.75; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; background:#F7F8FA; color:#5A6472; font-weight:600; padding:10px 12px; border-bottom:1px solid #E7EAEF; white-space:nowrap; }
+  td { padding:9px 12px; border-bottom:1px solid #F0F1F3; vertical-align:top; line-height:1.6; }
+  tr:last-child td { border-bottom:0; }
+  td code { background:#F3F5F7; border-radius:4px; padding:1px 5px; font-size:11.5px; color:#C2452A; }
+  td a { color:var(--brand); }
+  .grp { color:var(--brand); font-weight:700; white-space:nowrap; }
+  .quick { display:grid; grid-template-columns:repeat(auto-fill,minmax(178px,1fr)); gap:9px; }
+  .quick a { display:flex; align-items:center; gap:9px; background:#fff; border:1px solid #E7EAEF; border-radius:10px; padding:11px 12px; font-size:12.5px; font-weight:600; transition:.15s; }
+  .quick a:hover { border-color:var(--brand); box-shadow:0 4px 14px rgba(232,85,47,.12); transform:translateY(-1px); }
+  .quick a i { width:26px; height:26px; border-radius:7px; background:var(--brand-l); color:var(--brand); display:grid; place-items:center; font-style:normal; font-size:12px; }
+  .quick a small { display:block; font-weight:400; color:var(--muted); font-size:10.5px; margin-top:2px; }
+  .assum td:first-child { color:var(--brand); font-weight:700; width:40px; }
+  .note { font-size:12px; color:var(--muted); line-height:1.8; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; background:var(--brand-l); color:var(--brand); margin-right:5px; }
+  .ok { color:var(--success); font-weight:600; }
+  .warnc { color:#B3760B; font-weight:600; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:860px) { .cols { grid-template-columns:1fr; } .arrow { display:none; } .wrap { padding:18px 14px 50px; } .hero { padding:24px 20px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>连锁店同城配送小程序平台 · 前端交互原型总览</h1>
+    <div class="sub">依据《软件开发需求文档_连锁同城配送小程序_V1.0》（三次会议逐字稿整理，2026-12-02）梳理：四层业务主体、五个底栏、塔层式首页、按收货地址判配送、三级送礼体系、实时分账合规。所有页面为独立 HTML 文件，浏览器直接打开即可运行，页面间用真实链接跳转。</div>
+    <div class="kpis">
+      <div class="kpi"><b>25</b><span>独立原型页面 + 本总览</span></div>
+      <div class="kpi"><b>5</b><span>底部导航主页面</span></div>
+      <div class="kpi"><b>5</b><span>核心业务流程</span></div>
+      <div class="kpi"><b>18</b><span>文档待确认事项（已标注默认值）</span></div>
+    </div>
+  </div>
+
+  <h2>一、快速打开页面 <small>点击任意卡片直接进入，桌面端显示手机模拟框，手机端自动全屏</small></h2>
+  <div class="panel"><div class="quick">
+    <a href="home.html"><i>01</i><span>首页 · 塔层式精品<small>home.html</small></span></a>
+    <a href="category.html"><i>02</i><span>分类 · 全量商品<small>category.html</small></span></a>
+    <a href="nearby.html"><i>03</i><span>附近快送 · 门店 / 招商<small>nearby.html</small></span></a>
+    <a href="life.html"><i>04</i><span>生活区 · 官方图文<small>life.html</small></span></a>
+    <a href="mine.html"><i>05</i><span>我的<small>mine.html</small></span></a>
+    <a href="search.html"><i>06</i><span>搜索<small>search.html</small></span></a>
+    <a href="product.html?id=p1"><i>07</i><span>商品详情<small>product.html</small></span></a>
+    <a href="cart.html"><i>08</i><span>购物车<small>cart.html</small></span></a>
+    <a href="order-confirm.html"><i>09</i><span>确认订单 · 配送判定<small>order-confirm.html</small></span></a>
+    <a href="pay-result.html"><i>10</i><span>支付结果 · 实时分账<small>pay-result.html</small></span></a>
+    <a href="orders.html"><i>11</i><span>我的订单<small>orders.html</small></span></a>
+    <a href="order-detail.html"><i>12</i><span>订单详情<small>order-detail.html</small></span></a>
+    <a href="address.html"><i>13</i><span>收货地址<small>address.html</small></span></a>
+    <a href="address-edit.html"><i>14</i><span>地址表单<small>address-edit.html</small></span></a>
+    <a href="gift-zone.html"><i>15</i><span>送礼专区 · 档位推荐<small>gift-zone.html</small></span></a>
+    <a href="gift-send.html"><i>16</i><span>送礼转发<small>gift-send.html</small></span></a>
+    <a href="gift-receive.html"><i>17</i><span>收礼 / 二次转赠<small>gift-receive.html</small></span></a>
+    <a href="gift-card.html"><i>18</i><span>礼品卡包<small>gift-card.html</small></span></a>
+    <a href="gift-book.html"><i>19</i><span>礼品册扫码刮码<small>gift-book.html</small></span></a>
+    <a href="gift-book-redeem.html"><i>20</i><span>礼品册自选兑换<small>gift-book-redeem.html</small></span></a>
+    <a href="store.html?id=s1"><i>21</i><span>门店详情<small>store.html</small></span></a>
+    <a href="life-detail.html"><i>22</i><span>生活区图文详情<small>life-detail.html</small></span></a>
+    <a href="merchant-join.html"><i>23</i><span>商户入驻申请<small>merchant-join.html</small></span></a>
+    <a href="location.html"><i>24</i><span>定位 / 场景切换<small>location.html</small></span></a>
+    <a href="investment.html"><i>25</i><span>未覆盖区县招商<small>investment.html</small></span></a>
+  </div></div>
+
+  <h2>二、核心业务流程 <small>节点下方链接可直接跳到对应原型页面</small></h2>
+
+  <div class="panel">
+    <div class="flow-title"><span class="n">1</span>用户购物主流程（文档 5.1）</div>
+    <div class="flow-desc">打开小程序按实时定位的<b>距离</b>匹配唯一区县连锁店 → 浏览首页 / 分类 / 附近快送 → 下单填地址（可填异地亲友地址）→ 按<b>收货地址</b>判定配送方式 → 支付即实时分账 → 履约。</div>
+    <div class="flow">
+      <div class="node"><b>定位匹配连锁店</b><a href="location.html">location.html</a></div><div class="arrow">→</div>
+      <div class="node"><b>三入口浏览</b><a href="home.html">home / category / nearby</a></div><div class="arrow">→</div>
+      <div class="node"><b>选商品 / 购物车</b><a href="product.html?id=p1">product → cart</a></div><div class="arrow">→</div>
+      <div class="node"><b>填地址判配送</b><a href="order-confirm.html">order-confirm</a></div><div class="arrow">→</div>
+      <div class="node"><b>支付 + 实时分账</b><a href="pay-result.html">pay-result</a></div><div class="arrow">→</div>
+      <div class="node"><b>履约 / 订单跟踪</b><a href="orders.html">orders → order-detail</a></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="flow-title"><span class="n">2</span>社交送礼流程（文档 5.2 / 3.7.1）</div>
+    <div class="flow-desc">无实体卡券，全程小程序页面流转。可一次购买多份分别转发；收礼人自己填地址，解决「要地址显得拘束」，并可二次转赠。</div>
+    <div class="flow">
+      <div class="node"><b>付款购 N 份</b><a href="gift-send.html">gift-send</a></div><div class="arrow">→</div>
+      <div class="node"><b>微信转发页面</b><a href="gift-send.html">模拟分享弹层</a></div><div class="arrow">→</div>
+      <div class="node"><b>收礼人打开</b><a href="gift-receive.html">gift-receive</a></div><div class="arrow">→</div>
+      <div class="node"><b>填地址 / 转赠</b><a href="address.html?select=1&amp;return=gift-receive.html">address</a></div><div class="arrow">→</div>
+      <div class="node"><b>最终收礼人履约</b><a href="orders.html">orders</a></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="flow-title"><span class="n">3</span>礼品册全生命周期（文档 5.3 / 3.7.3）</div>
+    <div class="flow-desc">预印刷实体册（统一商品图 + 二维码 + 刮刮密码），购买方付款后后台激活；未激活册子仅作样品。收礼人扫码刮码，在同价位 20—30 款商品池中任选一款。</div>
+    <div class="flow">
+      <div class="node"><b>组池 / 印刷 / 激活</b><a href="gift-book.html">后台（原型说明）</a></div><div class="arrow">→</div>
+      <div class="node"><b>扫码</b><a href="gift-book.html">gift-book</a></div><div class="arrow">→</div>
+      <div class="node"><b>刮码 + 校验</b><a href="gift-book.html">HB-2026-8888</a></div><div class="arrow">→</div>
+      <div class="node"><b>档位内自选</b><a href="gift-book-redeem.html">gift-book-redeem</a></div><div class="arrow">→</div>
+      <div class="node"><b>填地址 / 兑换</b><a href="orders.html">orders</a></div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:12px">
+    <div class="panel" style="margin-top:0">
+      <div class="flow-title"><span class="n">4</span>订单实时分账（文档 5.4 / 3.6）</div>
+      <div class="flow-desc">总平台<b>不沾钱</b>：付款瞬间由第三方分账通道拆分，资金直达个人银行卡 / 对公账户，规避二清。微信支付分账 30% 上限被排除，采用第三方分账（服务商子商户号为备选）。</div>
+      <div class="flow">
+        <div class="node"><b>用户支付</b><a href="pay-result.html">pay-result</a></div><div class="arrow">→</div>
+        <div class="node"><b>平台抽成 / 供应商货款</b><a href="pay-result.html">分账明细</a></div><div class="arrow">→</div>
+        <div class="node"><b>连锁店或店铺余额</b><a href="order-detail.html">order-detail</a></div>
+      </div>
+      <div class="note" style="margin-top:10px">入驻店铺卖自有货：平台抽成 + 连锁店抽成 + 店铺余额；连锁店卖供应链货：平台抽成 + 供应商货款 + 连锁店余额（自身利润不参与拆分）。</div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <div class="flow-title"><span class="n">5</span>商户入驻 / 未覆盖区县（文档 5.5 / 5.6）</div>
+      <div class="flow-desc">连锁店本地招募 → 品类准入审核（食品/土特产，须能同城快送）→ 上架自有商品 → 订单按约定比例抽成。定位到未布局区县时，<b>不跳总部商品页</b>，只展示「某县正在招商」。</div>
+      <div class="flow">
+        <div class="node"><b>招商 / 招募</b><a href="investment.html">investment</a></div><div class="arrow">→</div>
+        <div class="node"><b>提交申请</b><a href="merchant-join.html">merchant-join</a></div><div class="arrow">→</div>
+        <div class="node"><b>连锁店审核 / 上架</b><a href="nearby.html">nearby</a></div>
+      </div>
+      <div class="note" style="margin-top:10px">在 <a href="location.html">location.html</a> 把定位切到「浏阳市」，即可看到 <a href="nearby.html">nearby.html</a> 的招商态；切回长沙岳麓区恢复门店列表。</div>
+    </div>
+  </div>
+
+  <h2>三、页面清单 <small>25 个独立 HTML 文件，统一组件规范（assets/style.css + app.js + data.js）</small></h2>
+  <div class="panel" style="padding:0;overflow-x:auto">
+  <table>
+    <thead><tr><th>分组</th><th>文件</th><th>页面</th><th>覆盖的需求点 / 关键交互</th><th>主要跳转</th></tr></thead>
+    <tbody>
+      <tr><td class="grp" rowspan="5">A 五底栏</td><td><a href="home.html"><code>home.html</code></a></td><td>首页</td><td>定位连锁店、塔层式精品（大图 70% + 留白上滑）、每层 2 款、送礼专区入口、悬浮购物车</td><td>product / cart / gift-zone / location</td></tr>
+      <tr><td><a href="category.html"><code>category.html</code></a></td><td>分类</td><td>左侧类目 + 全量商品网格 + 档位快捷入口 + 搜索入口</td><td>product / search / gift-zone</td></tr>
+      <tr><td><a href="nearby.html"><code>nearby.html</code></a></td><td>附近快送</td><td>入驻门店列表（距离/评分/起送/配送标签）、距离与方式筛选；未覆盖区县切换为招商态</td><td>store / investment / merchant-join / location</td></tr>
+      <tr><td><a href="life.html"><code>life.html</code></a></td><td>生活区</td><td>官方图文列表；明确无 UGC、无评论、无交易</td><td>life-detail</td></tr>
+      <tr><td><a href="mine.html"><code>mine.html</code></a></td><td>我的</td><td>订单状态四入口、地址、购物车、礼品卡、礼品册、收到的礼物、入驻、定位</td><td>orders / address / cart / gift-* / index</td></tr>
+
+      <tr><td class="grp" rowspan="7">B 交易链路</td><td><a href="search.html"><code>search.html</code></a></td><td>搜索</td><td>关键词实时过滤、热门词 chips、空态</td><td>product</td></tr>
+      <tr><td><a href="product.html?id=p1"><code>product.html</code></a></td><td>商品详情</td><td>档位/人群标签、商品来源、配送方式、送礼入口、加购 / 立即购买 / 客服反馈</td><td>cart / order-confirm / gift-send / address</td></tr>
+      <tr><td><a href="cart.html"><code>cart.html</code></a></td><td>购物车</td><td>勾选、数量步进、删除、合计联动、空态、推荐商品</td><td>order-confirm / product / home</td></tr>
+      <tr><td><a href="order-confirm.html"><code>order-confirm.html</code></a></td><td>确认订单</td><td>地址选择、按地址自动屏蔽不可用配送方式、金额明细、分账合规说明、支付弹层</td><td>address / pay-result</td></tr>
+      <tr><td><a href="pay-result.html"><code>pay-result.html</code></a></td><td>支付成功</td><td>实时分账明细（平台/供应商/连锁店或商户）、流程步骤条</td><td>orders / home / gift-send</td></tr>
+      <tr><td><a href="orders.html"><code>orders.html</code></a></td><td>我的订单</td><td>状态 tabs、订单卡片、去支付 / 再次购买 / 查看详情、空态</td><td>order-detail / category</td></tr>
+      <tr><td><a href="order-detail.html"><code>order-detail.html</code></a></td><td>订单详情</td><td>状态头、物流步骤、地址、商品、金额、分账明细、三种配送文案</td><td>category</td></tr>
+
+      <tr><td class="grp" rowspan="2">C 地址</td><td><a href="address.html"><code>address.html</code></a></td><td>收货地址</td><td>同城/异地标记、选择模式按 return 参数回跳（确认订单 / 收礼 / 兑换）、编辑、新增</td><td>address-edit / 来源页</td></tr>
+      <tr><td><a href="address-edit.html"><code>address-edit.html</code></a></td><td>地址表单</td><td>必填校验、默认地址开关、保存到本地状态</td><td>address</td></tr>
+
+      <tr><td class="grp" rowspan="6">D 礼品体系</td><td><a href="gift-zone.html"><code>gift-zone.html</code></a></td><td>送礼专区</td><td>价格档位专区（100—500）、人群标签筛选、一键送礼方案弹层</td><td>product / gift-send</td></tr>
+      <tr><td><a href="gift-send.html"><code>gift-send.html</code></a></td><td>送礼转发</td><td>购买份数（1—10）、祝福语实时预览、模拟微信分享弹层</td><td>gift-receive</td></tr>
+      <tr><td><a href="gift-receive.html"><code>gift-receive.html</code></a></td><td>收礼页</td><td>礼物卡面、收礼人自填地址、二次转赠弹层、收下后状态</td><td>address / orders</td></tr>
+      <tr><td><a href="gift-card.html"><code>gift-card.html</code></a></td><td>礼品卡包</td><td>卡列表（面额/余额/有效期）、购买面额选择、赠送入口</td><td>gift-send</td></tr>
+      <tr><td><a href="gift-book.html"><code>gift-book.html</code></a></td><td>礼品册扫码刮码</td><td>模拟扫码、刮开涂层、密码校验（HB-2026-8888）、未激活提示</td><td>gift-book-redeem</td></tr>
+      <tr><td><a href="gift-book-redeem.html"><code>gift-book-redeem.html</code></a></td><td>礼品册自选兑换</td><td>按 level 参数渲染档位商品池（默认 200）、单选、地址、确认兑换弹层、转赠</td><td>product / address / orders</td></tr>
+
+      <tr><td class="grp" rowspan="5">E 门店 / 内容 / 入驻 / 演示</td><td><a href="store.html?id=s1"><code>store.html</code></a></td><td>门店详情</td><td>门店头图、评分/距离/起送/公告、三种配送、本店商品加购</td><td>product / cart</td></tr>
+      <tr><td><a href="life-detail.html"><code>life-detail.html</code></a></td><td>生活区图文详情</td><td>官方来源、纯图文正文，无评论无购买</td><td>life</td></tr>
+      <tr><td><a href="merchant-join.html"><code>merchant-join.html</code></a></td><td>商户入驻申请</td><td>准入说明、表单校验、快送能力开关、上传占位、审核流程条</td><td>nearby</td></tr>
+      <tr><td><a href="location.html"><code>location.html</code></a></td><td>定位 / 场景切换</td><td>已覆盖 / 招商中 / 异地代买三种演示态，写入本地状态</td><td>home / nearby</td></tr>
+      <tr><td><a href="investment.html"><code>investment.html</code></a></td><td>未覆盖区县招商</td><td>区域独家说明、收益构成、招商意向表单校验</td><td>merchant-join</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>四、页面间跳转关系 <small>关键跳转边（触发动作 → 目标页）</small></h2>
+  <div class="panel" style="padding:0;overflow-x:auto">
+  <table>
+    <thead><tr><th>来源</th><th>触发动作</th><th>目标</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>home.html</code></td><td>点商品卡 / 主推 CTA</td><td><code>product.html?id=…</code></td><td>带商品 id，详情页按 id 渲染</td></tr>
+      <tr><td><code>home.html</code></td><td>点定位条 / 切换</td><td><code>location.html</code></td><td>切换区县演示态后回到首页或附近快送</td></tr>
+      <tr><td><code>home.html</code></td><td>右下悬浮购物车</td><td><code>cart.html</code></td><td>购物车角标来自本地状态</td></tr>
+      <tr><td><code>category.html</code></td><td>点类目 / 档位 chip</td><td>本页过滤 / <code>gift-zone.html?level=…</code></td><td>档位参数带入送礼专区</td></tr>
+      <tr><td><code>nearby.html</code></td><td>点门店卡</td><td><code>store.html?id=…</code></td><td>带门店 id</td></tr>
+      <tr><td><code>nearby.html</code></td><td>未覆盖区县态</td><td><code>investment.html</code> / <code>merchant-join.html</code></td><td>不跳总平台商品页，只展示招商</td></tr>
+      <tr><td><code>life.html</code></td><td>点图文卡</td><td><code>life-detail.html?id=…</code></td><td>纯展示，无交易</td></tr>
+      <tr><td><code>mine.html</code></td><td>订单状态入口</td><td><code>orders.html?status=…</code></td><td>状态参数预置 tab</td></tr>
+      <tr><td><code>mine.html</code></td><td>礼品卡 / 礼品册 / 收到的礼物</td><td><code>gift-card.html</code> / <code>gift-book.html</code> / <code>gift-receive.html</code></td><td>三条礼品支线</td></tr>
+      <tr><td><code>product.html</code></td><td>加购 / 立即购买 / 送朋友</td><td><code>cart.html</code> / <code>order-confirm.html</code> / <code>gift-send.html?id=…</code></td><td>购物与送礼分叉点</td></tr>
+      <tr><td><code>cart.html</code></td><td>去结算</td><td><code>order-confirm.html</code></td><td>购物车内容跨页保留</td></tr>
+      <tr><td><code>order-confirm.html</code></td><td>点地址卡</td><td><code>address.html?select=1&amp;return=order-confirm.html</code></td><td>return 指定回跳目标，选完地址直接回确认订单</td></tr>
+      <tr><td><code>order-confirm.html</code></td><td>提交订单 → 确认付款</td><td><code>pay-result.html?no=…&amp;total=…&amp;scene=…</code></td><td>新增订单写入本地状态，购物车清空</td></tr>
+      <tr><td><code>orders.html</code></td><td>查看详情</td><td><code>order-detail.html?id=…</code></td><td>按订单 id 渲染</td></tr>
+      <tr><td><code>address.html</code></td><td>编辑 / 新增</td><td><code>address-edit.html?id=…</code></td><td>保存后返回列表</td></tr>
+      <tr><td><code>gift-zone.html</code></td><td>一键生成方案 / 点商品</td><td><code>gift-send.html?id=…</code> / <code>product.html?id=…</code></td><td>标签筛选 → 送礼</td></tr>
+      <tr><td><code>gift-send.html</code></td><td>转发给朋友 → 模拟打开</td><td><code>gift-receive.html?from=send</code></td><td>赠送信息写入本地状态</td></tr>
+      <tr><td><code>gift-receive.html</code></td><td>选择地址 / 收下</td><td><code>address.html?select=1&amp;return=gift-receive.html</code> / <code>orders.html</code></td><td>选完地址回跳收礼页，不误入确认订单；收下后状态持久化</td></tr>
+      <tr><td><code>gift-book-redeem.html</code></td><td>更换地址</td><td><code>address.html?select=1&amp;return=gift-book-redeem.html</code></td><td>选完地址回跳兑换页，保留已选商品</td></tr>
+      <tr><td><code>gift-book.html</code></td><td>刮码并校验通过</td><td><code>gift-book-redeem.html?level=200</code></td><td>密码 HB-2026-8888</td></tr>
+      <tr><td><code>gift-book-redeem.html</code></td><td>确认兑换</td><td><code>orders.html</code></td><td>兑换成功弹层</td></tr>
+      <tr><td>任意主 tab 页</td><td>底部导航</td><td>五底栏互跳</td><td>home / category / nearby / life / mine，当前项高亮</td></tr>
+      <tr><td>任意页面</td><td>左上角返回 / 总览链接</td><td>上一页 / <code>index.html</code></td><td>history.back，桌面侧栏提供总览入口</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>五、信息不完整处的默认假设 <small>文档中的 [待补充] / [待确认] 一律按下表补默认值，正式开发前需逐项关闭</small></h2>
+  <div class="panel" style="padding:0;overflow-x:auto">
+  <table class="assum">
+    <thead><tr><th>#</th><th>对应文档待确认项</th><th>原型默认值</th><th>理由 / 影响</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>#18 平台正式名称、需求方主体名称</td><td>平台名「乡味直达」；示例连锁店「长沙岳麓连锁店」</td><td>仅为演示文案，不写入任何正式物料</td></tr>
+      <tr><td>2</td><td>#9 购物车入口位置</td><td>首页右下悬浮按钮 + 商品详情底栏 + 「我的」页</td><td>不动五底栏结构（文档已定死五项）</td></tr>
+      <tr><td>3</td><td>#10 配送方式不符的呈现</td><td><span class="ok">自动屏蔽</span>不可用方式 + 说明文案</td><td>两方案二选一，屏蔽方案路径更短；文案中同时说明另一种</td></tr>
+      <tr><td>4</td><td>#15 我的页功能明细</td><td>订单、地址、购物车、礼品卡、礼品册、收到的礼物、入驻、定位</td><td>按 3.4.6 空白项补齐常规电商能力</td></tr>
+      <tr><td>5</td><td>#12 线上礼品卡规则</td><td>面额 100/200/500 元、12 个月有效、余额多次使用、可赠送</td><td>文档只提到名称，未展开规则</td></tr>
+      <tr><td>6</td><td>#16 礼品册密码 / 有效期 / 缺货</td><td>一册一码（HB-2026-8888）、200 元档、原型展示 12 款商品</td><td>文档口径为 20—30 款，原型不铺满；缺货处理未实现</td></tr>
+      <tr><td>7</td><td>#1 各级分账正式比例</td><td>平台 2%、连锁店对商户 10%、供应商货款示意 70%</td><td>全部为会议举例值，界面已醒目标注「非正式比例」</td></tr>
+      <tr><td>8</td><td>#7 首页塔层式参考案例</td><td>大图约占 70% + 留白上滑提示 + 每层「类别 + 2 款样品」共 3 层</td><td>按 3.4.2 / 5.7 文字描述实现，等参考案例后需重做视觉</td></tr>
+      <tr><td>9</td><td>#8 分类页细节规则</td><td>左侧类目导航 + 档位快捷 chips + 全量商品双列网格</td><td>连锁店可上下架、抹掉商品的权利以数据层体现</td></tr>
+      <tr><td>10</td><td>#14 各管理后台客户端形态</td><td><span class="warnc">仅实现 C 端小程序</span>；商户入驻申请作为唯一 B 端入口示例</td><td>总平台 / 连锁店 / 商户 / 供应链后台形态会议未明确，不臆造</td></tr>
+      <tr><td>11</td><td>#13 分销功能是否建设</td><td><span class="warnc">不建设</span>，分账明细不含分销商</td><td>会议仅在举例中提及</td></tr>
+      <tr><td>12</td><td>#11 首页与附近门店库存联动</td><td><span class="warnc">不打通</span>：首页商品默认邮寄，快送去「附近快送」</td><td>可选增强，未定是否建设</td></tr>
+      <tr><td>13</td><td>#3 入驻商户售卖供应链商品</td><td><span class="warnc">默认禁止</span>，仅自有商品；售卖则仅快递</td><td>取决于第三方分账落地能力核验</td></tr>
+      <tr><td>14</td><td>#5 / #6 / #17 报价、技术栈、工期验收</td><td>与前端原型无关，不体现</td><td>非界面需求</td></tr>
+      <tr><td>15</td><td>商品图 / 门店图 / 文章配图</td><td>CSS 渐变 + emoji 占位图，零外链、可离线打开</td><td>正式设计需替换为真实素材</td></tr>
+      <tr><td>16</td><td>定位、支付、微信转发、扫码</td><td>用手动切换、模拟支付弹层、模拟分享、模拟扫码替代</td><td>静态 HTML 原型不接微信 SDK 与真实支付</td></tr>
+      <tr><td>17</td><td>地址省市区选择</td><td>文本输入 + 简单城市识别（长沙 / 重庆）</td><td>正式开发接微信地址组件</td></tr>
+      <tr><td>18</td><td>跨页面状态</td><td>localStorage（购物车、地址、区域、订单、礼品卡、送礼信息）</td><td>file:// 下若浏览器禁用本地存储，自动回落内存态，刷新后重置</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>六、运行与文件结构</h2>
+  <div class="cols">
+    <div class="panel" style="margin-top:0">
+      <div class="flow-title">直接运行</div>
+      <div class="note">
+        ① 双击本文件 <code>index.html</code> 打开总览；再点任意页面卡片。<br>
+        ② 也可直接双击 <code>home.html</code> 从首页开始点，所有页面用相对路径互链，无需服务器、无需构建、无需联网。<br>
+        ③ 桌面宽度 &gt; 720px 显示手机模拟框；手机或窄窗口自动全屏。<br>
+        ④ 交互：底部五导航、返回、按钮按压反馈、Toast、底部弹层、表单校验、数量步进、筛选 chips、单选/开关、状态持久化。<br>
+        ⑤ 目录：<code>index.html</code> + 25 个页面 + <code>assets/style.css</code>（组件规范）+ <code>assets/app.js</code>（通用交互）+ <code>assets/data.js</code>（模拟数据）+ <code>build_pages.py</code>（页面生成脚本，可重新生成）。
+      </div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <div class="flow-title">原型边界</div>
+      <div class="note">
+        <span class="pill">已覆盖</span>五底栏、塔层式首页、全量分类、附近快送与招商提示、生活区纯展示、我的页、购物全链路、地址与三类配送判定、订单与分账展示、送礼 / 礼品卡 / 礼品册、门店、入驻申请、定位演示。<br><br>
+        <span class="pill">未覆盖</span>总平台 / 连锁店 / 供应链 / 商户管理后台（文档未定形态）、分销、真实支付与第三方分账接口、真实定位与微信转发 / 扫码、库存联动、首页塔层参考案例视觉、性能指标。<br><br>
+        <span class="warnc">注意</span>：文档中 1%—2%、10%、20—30 款等数字均为会议举例，原型仅作演示，不构成商务约定。
+      </div>
+    </div>
+  </div>
+
+  <div class="note center" style="margin-top:28px">基于《软件开发需求文档_连锁同城配送小程序_V1.0》· 原型版本 2026-12-02 · 湖南海拔科技</div>
+</div>
+</body>
+</html>

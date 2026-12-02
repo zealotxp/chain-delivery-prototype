@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>首页 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"></div><div class="nav-title">首页</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page has-tabbar">
+<div class="hero-wrap">
+  <div class="ph hero" data-ph="meat"></div>
+  <div class="hero-mask"></div>
+  <div class="hero-top">
+    <a href="location.html" style="background:rgba(0,0,0,.34);padding:6px 11px;border-radius:999px;display:flex;align-items:center;gap:5px;font-size:11px;color:#fff"><i data-icon="location" data-size="14"></i><span id="heroStore">长沙岳麓连锁店 · 1.2km</span></a>
+    <a href="location.html" style="color:#fff;font-size:11px;background:rgba(0,0,0,.34);padding:6px 11px;border-radius:999px">切换</a>
+  </div>
+  <div class="hero-bottom">
+    <div class="tiny" style="letter-spacing:2px;opacity:.88">01 / 本店精选 · 地方风味</div>
+    <div class="hero-title">一口腊味<br>是湘西的冬天</div>
+    <div class="hero-sub">连锁店自主筛选精品 · 供应链一件代发</div>
+    <a class="hero-cta" href="product.html?id=p1">看看这味 <i data-icon="right" data-size="13"></i></a>
+  </div>
+</div>
+<div class="swipe-hint"><i data-icon="up" data-size="16"></i><span>上滑浏览 · 下方还有 3 层精品</span></div>
+<div id="towers"></div>
+<div style="padding:16px 16px 6px">
+  <a class="card" href="gift-zone.html" style="display:flex;align-items:center;gap:12px;padding:14px">
+    <div class="ph round" data-ph="gift" style="width:48px;height:48px"></div>
+    <div class="grow"><div class="b">不知道送什么？去送礼专区</div><div class="small muted" style="margin-top:3px">按预算档位 + 收礼人标签，直接给方案</div></div>
+    <i data-icon="right" data-size="16"></i>
+  </a>
+</div>
+<div style="padding:6px 16px 24px"><div class="notice info"><i data-icon="info"></i><span>首页仅展示本店自主筛选的精品（自有 + 供应链），采用塔层式纵向浏览；首屏大图约占 70%，底部留白引导上滑。</span></div></div>
+    </div>
+<a class="fab-cart" href="cart.html"><i data-icon="cart" data-size="22"></i><span class="dot" data-cart-badge style="position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;line-height:17px;border-radius:999px;background:#E34D4D;color:#fff;font-size:10px;text-align:center">0</span></a><nav class="tabbar">
+<a data-tab="home" href="home.html"><i data-icon="home"></i><span>首页</span></a>
+<a data-tab="category" href="category.html"><i data-icon="grid"></i><span>分类</span></a>
+<a data-tab="nearby" href="nearby.html"><i data-icon="nearby"></i><span>附近快送</span></a>
+<a data-tab="life" href="life.html"><i data-icon="life"></i><span>生活区</span></a>
+<a data-tab="mine" href="mine.html"><i data-icon="mine"></i><span>我的</span></a>
+</nav>    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"tab": "home", "back": false});
+const r = App.region();
+document.getElementById('heroStore').textContent = r.store + ' · ' + r.dist;
+document.getElementById('towers').innerHTML = DB.TOWERS.map((t, i) =>
+  '<section class="tower"><div class="tower-head"><div><div class="t">' + t.title + '</div><div class="d">' + t.desc + '</div></div><div class="idx">LAYER 0' + (i+1) + '</div></div>' +
+  '<div class="prod-grid">' + t.items.map(id => App.productCard(App.product(id))).join('') + '</div></section>').join('');
+App.refresh();
+</script>
+</body>
+</html>

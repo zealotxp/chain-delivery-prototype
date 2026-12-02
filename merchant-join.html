@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#E8552F">
+<title>商户入驻申请 · 连锁同城配送小程序原型</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="phone"><div class="screen">
+    <div class="statusbar"><span>9:41</span><span class="sb-right"><span class="sig"><i></i><i></i><i></i><i></i></span><span>5G</span><span class="bat"></span></span></div>
+    <div class="navbar"><div class="nav-left"><a class="nav-back" data-back href="#"><i data-icon="back" data-size="20"></i></a></div><div class="nav-title">商户入驻申请</div><div class="nav-right"><span class="capsule"><span><i data-icon="more" data-size="16"></i></span><span><i data-icon="target" data-size="16"></i></span></span></div></div>
+    <div class="page">
+<div class="pad"><div class="notice brand"><i data-icon="store"></i><span>入驻商户由所属区县连锁店在本地招募，入驻至「附近快送」板块。平台定品类准入，连锁店有权拒绝不符合定位的申请（你的地盘你做主）。</span></div></div>
+<div class="pad" style="padding-top:0"><div class="card card-pad"><div class="b">准入要求</div><div class="small muted" style="margin-top:6px;line-height:1.9">✓ 食品 / 土特产类目（白酒、蛋糕等可入驻；衣服鞋帽、餐饮堂食不引入）<br>✓ 必须具备同城快送履约能力（商家自送或第三方配送）<br>✓ 仅售卖自有合规商品，售卖供应链商品为条件开放</div></div></div>
+<div class="pad" style="padding-top:0"><form class="form" id="joinForm" onsubmit="return false">
+  <div class="field"><label>门店名称</label><input data-required id="j1" placeholder="如：老街糕点房"></div>
+  <div class="field"><label>经营品类</label><select data-required id="j2"><option value="">请选择</option><option>地方风味 / 腊味</option><option>茶饮养生</option><option>糕点零食</option><option>酒水礼盒</option><option>粮油干货</option></select></div>
+  <div class="field"><label>联系人</label><input data-required id="j3" placeholder="姓名"></div>
+  <div class="field"><label>联系电话</label><input data-required id="j4" inputmode="numeric" placeholder="手机号"></div>
+  <div class="field"><label>所在区县</label><input data-required id="j5" value="长沙市岳麓区"></div>
+  <div class="field"><label>支持快送</label><span class="grow"></span><span class="switch on" id="j6"></span></div>
+  <div class="field" style="align-items:flex-start"><label style="padding-top:2px">资质材料</label><div class="uploader"><i data-icon="camera"></i><span>营业执照</span></div><span class="small muted" style="margin-left:10px;align-self:center">点击上传（原型占位）</span></div>
+  <div class="field" style="align-items:flex-start"><label style="padding-top:2px">补充说明</label><textarea id="j7" placeholder="选填：主营商品、配送范围"></textarea></div>
+</form></div>
+<div class="pad"><button class="btn block lg" id="joinBtn">提交入驻申请</button></div>
+    </div>
+    <div class="mask" id="mask"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div></div>
+  <div class="stage-note"><b>连锁同城配送小程序 · 交互原型</b>
+基于《软件开发需求文档 V1.0》制作。桌面端以手机框模拟微信小程序，手机端自动全屏。
+<br><br>五底栏、页面跳转、表单、列表、按钮反馈均可点击体验；数据为本地模拟数据，无需联网、无需服务端。
+<br><a class="mini-link" href="index.html">← 返回原型总览</a></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+App.init({"back": true});
+document.querySelector('.uploader').addEventListener('click', () => App.toast('原型演示：此处调起微信相册 / 拍照', 'camera'));
+document.getElementById('joinBtn').addEventListener('click', () => {
+  if (!App.validate(document.getElementById('joinForm'))) return;
+  if (!document.getElementById('j6').classList.contains('on')) return App.toast('入驻附近快送必须具备同城快送能力', 'warn');
+  App.sheet('申请已提交', '<div class="center"><div class="result-icon" style="margin:4px auto 10px"><i data-icon="check" data-size="34"></i></div><div class="b">已提交至 ' + DB.SETTINGS.chainName + ' 审核</div><div class="small muted" style="margin-top:6px">连锁店审核通过后可上架自有商品</div></div>' +
+    '<div class="steps" style="margin:16px 0"><div class="step done"><div class="circle">1</div>提交申请</div><div class="step"><div class="circle">2</div>连锁店审核</div><div class="step"><div class="circle">3</div>上架商品</div><div class="step"><div class="circle">4</div>订单分账</div></div>' +
+    '<a class="btn block lg" href="nearby.html">返回附近快送</a>');
+});
+</script>
+</body>
+</html>
